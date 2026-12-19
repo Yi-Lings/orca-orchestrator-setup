@@ -17,49 +17,37 @@
 - 若目标 JSON 损坏或不是对象，直接报错并跳过，**绝不覆盖原文件**
 - 同步更新 `agy` CLI 与 Orca 现有的全部 `agy-sessions/<session-hash>/settings.json`
 
-### Windows (PowerShell 5.1 / 7+)
+### 先看改动范围
 
-远程一键执行（默认 `xhigh` 预设）：
+上方实测记录对应 Windows PowerShell 5.1。PowerShell 7 与 macOS / Linux 示例仅说明脚本用法。默认会处理独立 CLI 和现有 Orca 会话。若只需要一端，请在预览和应用时都加同一个范围参数。桌面客户端请单独配置，详见第 2 节。
 
-```powershell
-irm https://raw.githubusercontent.com/Yi-Lings/orca-orchestrator-setup/main/setup-orchestrator.ps1 | iex
-```
+下载 [PowerShell 脚本](setup-orchestrator.ps1) 或 [Bash 脚本](setup-orchestrator.sh)，先审阅文件，在其所在目录选择对应命令。以下示例都使用 high，省略预设参数时默认 xhigh。
 
-远程带参数执行（推荐先用 `-DryRun` 预览）：
+### Windows
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Yi-Lings/orca-orchestrator-setup/main/setup-orchestrator.ps1))) -Preset high -DryRun
+.\setup-orchestrator.ps1 -Preset high -DryRun
 ```
 
-下载后本地执行（如遇执行策略拦截，加上 `-ExecutionPolicy Bypass`）：
+确认列出的路径、预设和会话范围符合预期后，再执行写入。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup-orchestrator.ps1
-powershell -ExecutionPolicy Bypass -File .\setup-orchestrator.ps1 -Preset xhigh -DryRun
-powershell -ExecutionPolicy Bypass -File .\setup-orchestrator.ps1 -Reset -DefaultModel clear
+.\setup-orchestrator.ps1 -Preset high
 ```
 
-### macOS / Linux（依赖 `python3`）
-
-远程一键执行（默认 `xhigh` 预设）：
+### macOS / Linux（依赖 python3）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Yi-Lings/orca-orchestrator-setup/main/setup-orchestrator.sh | bash
+bash ./setup-orchestrator.sh --preset high --dry-run
 ```
 
-远程带参数执行（先预览）：
+核对预览后才应用。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Yi-Lings/orca-orchestrator-setup/main/setup-orchestrator.sh | bash -s -- --preset high --dry-run
+bash ./setup-orchestrator.sh --preset high
 ```
 
-本地执行：
-
-```bash
-chmod +x ./setup-orchestrator.sh
-./setup-orchestrator.sh
-./setup-orchestrator.sh --reset --default-model clear
-```
+写入后按第 4 节验证。需要完整恢复时使用第 6 节的备份办法，重置模型与还原原文件是两件事。
 
 ### 参数对照表
 
